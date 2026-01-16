@@ -1,4 +1,5 @@
 import CharacterCard from "@/components/CharacterCard";
+import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
@@ -7,6 +8,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from "react-native";
 
@@ -67,13 +69,22 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>Los Simpsons</Text>
 
-      <TextInput
-        placeholder="Buscar por nombre"
-        placeholderTextColor="#fff"
-        style={styles.searchInput}
-        value={search}
-        onChangeText={handleSearch}
-      />
+      {/* Barra de búsqueda con botón de notas */}
+      <View style={styles.searchContainer}>
+        <TextInput
+          placeholder="Buscar por nombre"
+          placeholderTextColor="#fff"
+          style={styles.searchInput}
+          value={search}
+          onChangeText={setSearch}
+        />
+        <TouchableOpacity
+          style={styles.notesButton}
+          onPress={() => router.push("/screens/notes")} // navega a NotesScreen
+        >
+          <Ionicons name="document-text-outline" size={24} color="#fff" />
+        </TouchableOpacity>
+      </View>
 
       <FlatList
         data={filteredCharacters}
@@ -109,5 +120,18 @@ const styles = StyleSheet.create({
     height: 50,
     marginBottom: 15,
     fontSize: 16,
+  },
+  searchContainer: {
+    flexDirection: "row",
+    marginBottom: 15,
+  },
+  notesButton: {
+    width: 50,
+    height: 50,
+    backgroundColor: "#1976d2", // azul Bart
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 10,
   },
 });

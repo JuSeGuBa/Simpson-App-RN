@@ -42,6 +42,10 @@ export default function RootLayout() {
               name="screens/character/[id]"
               options={{ headerShown: false }}
             />
+            <Stack.Screen
+              name="screens/notes"
+              options={{ headerShown: false }}
+            />
           </Stack>
           <StatusBar style="auto" />
         </ThemeProvider>

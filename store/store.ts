@@ -10,6 +10,7 @@ import {
   REGISTER,
   REHYDRATE,
 } from "redux-persist";
+import notesReducer from "./slices/notesSlice";
 import userReducer from "./slices/userSlice";
 
 const persistConfig = {
@@ -21,6 +22,7 @@ const persistConfig = {
 
 const rootReducer = combineReducers({
   user: userReducer,
+  note: notesReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
