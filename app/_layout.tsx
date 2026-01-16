@@ -7,7 +7,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
 import { Provider } from "react-redux";
-import store, { persistor } from "./store";
+import store, { persistor } from "../store/store";
 
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { PersistGate } from "redux-persist/lib/integration/react";
@@ -26,16 +26,20 @@ export default function RootLayout() {
           value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
         >
           <Stack>
-            <Stack.Screen
+            {/* <Stack.Screen
               name="screens/login"
               options={{ headerShown: false }}
             />
             <Stack.Screen
               name="screens/register"
               options={{ headerShown: false }}
-            />
+            /> */}
             <Stack.Screen
               name="screens/home"
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="screens/character/[id]"
               options={{ headerShown: false }}
             />
           </Stack>

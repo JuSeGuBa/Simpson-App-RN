@@ -10,7 +10,7 @@ import {
   REGISTER,
   REHYDRATE,
 } from "redux-persist";
-import userReducer from "./features/user/userSlice";
+import userReducer from "./slices/userSlice";
 
 const persistConfig = {
   key: "root", // Key for the storage

@@ -1,9 +1,5 @@
 // src/store/userSlice.ts
-import {
-  LoginPayload,
-  RegisterPayload,
-  UserState,
-} from "@/app/interfaces/User";
+import { LoginPayload, RegisterPayload, UserState } from "@/interfaces/User";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: UserState = {

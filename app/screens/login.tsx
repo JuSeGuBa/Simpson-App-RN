@@ -9,7 +9,7 @@ import {
   View,
 } from "react-native";
 import { useDispatch } from "react-redux";
-import { loginUser } from "../features/user/userSlice";
+import { loginUser } from "../../store/slices/userSlice";
 
 export default function LoginScreen() {
   const dispatch = useDispatch();

@@ -9,7 +9,7 @@ import {
   View,
 } from "react-native";
 import { useDispatch } from "react-redux";
-import { registerUser } from "../features/user/userSlice";
+import { registerUser } from "../../store/slices/userSlice";
 
 export default function RegisterScreen() {
   const dispatch = useDispatch();
