@@ -1,4 +1,5 @@
 import CharacterCard from "@/components/CharacterCard";
+import useFetchCharacters from "@/hooks/use-fetch-characters";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
@@ -11,15 +12,13 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-
-const PAGE_SIZE = 20;
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
-  const router = useRouter();
-  const [characters, setCharacters] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
+  const { characters, loading, fetchCharacters } = useFetchCharacters();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
+  const router = useRouter();
 
   const filteredCharacters = characters.filter((char) =>
     char.name.toLowerCase().includes(search.toLowerCase())
@@ -29,29 +28,7 @@ export default function HomeScreen() {
     fetchCharacters(page);
   }, [page]);
 
-  const fetchCharacters = async (pageNumber: number) => {
-    setLoading(true);
-    try {
-      const url = `https://thesimpsonsapi.com/api/characters?limit=${PAGE_SIZE}&page=${pageNumber}`;
-      const res = await fetch(url);
-      const data = await res.json();
-
-      setCharacters(
-        pageNumber === 1 ? data.results : [...characters, ...data.results]
-      );
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleLoadMore = () => setPage((prev) => prev + 1);
-
-  const handleSearch = (text: string) => {
-    setPage(1);
-    setSearch(text);
-  };
 
   const renderItem = ({ item }: { item: any }) => (
     <CharacterCard
@@ -66,13 +43,12 @@ export default function HomeScreen() {
   );
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Los Simpsons</Text>
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.title}>The Simpsons</Text>
 
-      {/* Barra de búsqueda con botón de notas */}
       <View style={styles.searchContainer}>
         <TextInput
-          placeholder="Buscar por nombre"
+          placeholder="Search by name"
           placeholderTextColor="#fff"
           style={styles.searchInput}
           value={search}
@@ -96,7 +72,7 @@ export default function HomeScreen() {
           loading ? <ActivityIndicator size="large" color="#f44336" /> : null
         }
       />
-    </View>
+    </SafeAreaView>
   );
 }
 

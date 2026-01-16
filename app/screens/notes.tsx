@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useDispatch, useSelector } from "react-redux";
 
 export default function NotesScreen() {
@@ -27,7 +28,7 @@ export default function NotesScreen() {
 
   const handleSave = () => {
     if (!title || !content || !rating) {
-      Alert.alert("Error", "Todos los campos son obligatorios");
+      Alert.alert("Error", "Fill all fields");
       return;
     }
 
@@ -60,10 +61,10 @@ export default function NotesScreen() {
   };
 
   const handleDelete = (id: string) => {
-    Alert.alert("Eliminar nota", "¿Estás seguro?", [
-      { text: "Cancelar" },
+    Alert.alert("Delete note", "Are you sure?", [
+      { text: "Cancel" },
       {
-        text: "Eliminar",
+        text: "Delete",
         style: "destructive",
         onPress: () => dispatch(deleteNote(id)),
       },
@@ -81,31 +82,30 @@ export default function NotesScreen() {
           onPress={() => handleEdit(item)}
           style={styles.editButton}
         >
-          <Text style={styles.buttonText}>Editar</Text>
+          <Text style={styles.buttonText}>Edit</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => handleDelete(item.id)}
           style={styles.deleteButton}
         >
-          <Text style={styles.buttonText}>Eliminar</Text>
+          <Text style={styles.buttonText}>Delete</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Notas de {currentUser?.name}</Text>
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.title}>Notes of {currentUser?.name}</Text>
 
-      {/* Formulario */}
       <TextInput
-        placeholder="Título"
+        placeholder="Title"
         style={styles.input}
         value={title}
         onChangeText={setTitle}
       />
       <TextInput
-        placeholder="Contenido"
+        placeholder="Content"
         style={styles.input}
         value={content}
         onChangeText={setContent}
@@ -118,19 +118,16 @@ export default function NotesScreen() {
         keyboardType="numeric"
       />
       <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
-        <Text style={styles.buttonText}>
-          {editingId ? "Actualizar" : "Guardar"}
-        </Text>
+        <Text style={styles.buttonText}>{editingId ? "Update" : "Save"}</Text>
       </TouchableOpacity>
 
-      {/* Listado de notas */}
       <FlatList
         data={userNotes}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingBottom: 50 }}
       />
-    </View>
+    </SafeAreaView>
   );
 }
 

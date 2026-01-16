@@ -30,7 +30,7 @@ export default function LoginScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Simpsons Login</Text>
+      <Text style={styles.title}>Welcome Guys!</Text>
 
       <TextInput
         placeholder="Email"
@@ -51,7 +51,7 @@ export default function LoginScreen() {
       />
 
       <TouchableOpacity style={styles.button} onPress={handleLogin}>
-        <Text style={styles.buttonText}>Ingresar</Text>
+        <Text style={styles.buttonText}>Login</Text>
       </TouchableOpacity>
 
       {/* Botón para ir a registro */}
@@ -59,7 +59,7 @@ export default function LoginScreen() {
         style={styles.registerButton}
         onPress={() => router.push("/screens/register")}
       >
-        <Text style={styles.registerButtonText}>Crear Cuenta</Text>
+        <Text style={styles.registerButtonText}>Create Account</Text>
       </TouchableOpacity>
     </View>
   );

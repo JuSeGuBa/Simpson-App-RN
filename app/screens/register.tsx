@@ -31,10 +31,8 @@ export default function RegisterScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Simpsons Registro</Text>
-
       <TextInput
-        placeholder="Nombre"
+        placeholder="Name"
         placeholderTextColor="#f5f5f5"
         style={styles.input}
         value={name}
@@ -60,7 +58,7 @@ export default function RegisterScreen() {
       />
 
       <TouchableOpacity style={styles.button} onPress={handleRegister}>
-        <Text style={styles.buttonText}>Crear Cuenta</Text>
+        <Text style={styles.buttonText}>Create Account</Text>
       </TouchableOpacity>
 
       {/* Botón para ir a Login */}
@@ -69,7 +67,7 @@ export default function RegisterScreen() {
         onPress={() => router.push("/screens/login")}
       >
         <Text style={styles.loginButtonText}>
-          ¿Ya tienes cuenta? Inicia sesión
+          Do you have an account? Sign in
         </Text>
       </TouchableOpacity>
     </View>

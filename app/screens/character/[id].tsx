@@ -1,17 +1,14 @@
+import useFetchCharacters from "@/hooks/use-fetch-characters";
 import { useLocalSearchParams } from "expo-router";
-import React from "react";
+import React, { useEffect } from "react";
 import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function CharacterDetailScreen() {
   const { id } = useLocalSearchParams();
+  const { character, fetchCharacterById } = useFetchCharacters();
 
-  const [character, setCharacter] = React.useState<any>(null);
-
-  React.useEffect(() => {
-    fetch(`https://thesimpsonsapi.com/api/characters/${id}`)
-      .then((res) => res.json())
-      .then((data) => setCharacter(data))
-      .catch(console.error);
+  useEffect(() => {
+    fetchCharacterById(id as string);
   }, [id]);
 
   if (!character) return <Text style={styles.loading}>Cargando...</Text>;
@@ -30,28 +27,28 @@ export default function CharacterDetailScreen() {
       {/* Información principal */}
       <Text style={styles.name}>{character.name}</Text>
       <View style={styles.infoRow}>
-        <Text style={styles.infoLabel}>Edad:</Text>
+        <Text style={styles.infoLabel}>Age:</Text>
         <Text style={styles.infoValue}>{character.age}</Text>
       </View>
       <View style={styles.infoRow}>
-        <Text style={styles.infoLabel}>Fecha de nacimiento:</Text>
+        <Text style={styles.infoLabel}>Birthdate:</Text>
         <Text style={styles.infoValue}>{character.birthdate}</Text>
       </View>
       <View style={styles.infoRow}>
-        <Text style={styles.infoLabel}>Género:</Text>
+        <Text style={styles.infoLabel}>Gender:</Text>
         <Text style={styles.infoValue}>{character.gender}</Text>
       </View>
       <View style={styles.infoRow}>
-        <Text style={styles.infoLabel}>Ocupación:</Text>
+        <Text style={styles.infoLabel}>Occupation:</Text>
         <Text style={styles.infoValue}>{character.occupation}</Text>
       </View>
       <View style={styles.infoRow}>
-        <Text style={styles.infoLabel}>Estado:</Text>
+        <Text style={styles.infoLabel}>Status:</Text>
         <Text style={styles.infoValue}>{character.status}</Text>
       </View>
 
       {/* Frases */}
-      <Text style={styles.phrasesTitle}>Frases famosas:</Text>
+      <Text style={styles.phrasesTitle}>Famous phrases:</Text>
       {character.phrases?.map((p: string, idx: number) => (
         <Text key={idx} style={styles.phrase}>
           • {p}

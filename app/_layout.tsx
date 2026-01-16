@@ -26,14 +26,14 @@ export default function RootLayout() {
           value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
         >
           <Stack>
-            {/* <Stack.Screen
+            <Stack.Screen
               name="screens/login"
               options={{ headerShown: false }}
             />
             <Stack.Screen
               name="screens/register"
               options={{ headerShown: false }}
-            /> */}
+            />
             <Stack.Screen
               name="screens/home"
               options={{ headerShown: false }}
